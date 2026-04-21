@@ -410,7 +410,9 @@ public class DocumentProcessor {
                 imagesDirectory = config.getImageDir();
             } else {
                 String fileName = Paths.get(inputPdfName).getFileName().toString();
-                String baseName = fileName.substring(0, fileName.length() - 4);
++               int dotIndex = fileName.lastIndexOf('.');
++               String rawBaseName = dotIndex > 0 ? fileName.substring(0, dotIndex) : fileName;
++               String baseName = rawBaseName.replace(" ", "_");
                 imagesDirectory = config.getOutputFolder() + File.separator + baseName + MarkdownSyntax.IMAGES_DIRECTORY_SUFFIX;
             }
             StaticLayoutContainers.setImagesDirectory(imagesDirectory);
